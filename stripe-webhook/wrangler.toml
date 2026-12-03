@@ -1,0 +1,17 @@
+name = "hamradio-webhook"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+
+# Variables d'environnement (à configurer dans Cloudflare Dashboard)
+[vars]
+STRIPE_SECRET_KEY = ""
+PRODUCTS_JSON = """[
+  {"id": "guide-base", "name": "Guide certificat de base", "price": 2499, "file": "guide-base.pdf"},
+  {"id": "pack-complet", "name": "Pack base + supérieur", "price": 3999, "file": "pack-complet.zip"},
+  {"id": "guide-frequences", "name": "Fréquences Québec", "price": 999, "file": "guide-frequences.pdf"}
+]"""
+
+# R2 (Cloudflare Object Storage) pour stocker les fichiers PDF
+[[r2_buckets]]
+binding = "PDF_BUCKET"
+bucket_name = "hamradio-pdfs"

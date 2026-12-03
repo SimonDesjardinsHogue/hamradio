@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site  # NOTE: désactivé car on utilise site/ pour le site HamRadio Québec
 
 # mypy
 .mypy_cache/

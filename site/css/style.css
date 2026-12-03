@@ -304,7 +304,138 @@ footer.site-footer a:hover { text-decoration: underline; }
   .cartes-accueil { grid-template-columns: 1fr; }
 }
 
-/* === PRINT === */
+/* === BOUTIQUE PRODUITS === */
+.boutique-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.produit {
+  background: var(--blanc);
+  border: 2px solid var(--bleu-moyen);
+  border-radius: 10px;
+  padding: 1.5rem 1.8rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.produit:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+}
+
+.produit .produit-badge {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  background: var(--succes);
+  color: var(--blanc);
+  padding: 0.2rem 0.7rem;
+  border-radius: 0 0 6px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.produit .produit-badge.promo {
+  background: var(--orange);
+}
+
+.produit h3 {
+  font-size: 1.25rem;
+  color: var(--bleu-fonce);
+  margin-bottom: 0.5rem;
+  border: none;
+}
+
+.produit-prix {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bleu-fonce);
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.produit-prix s {
+  color: var(--gris);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.produit-prix strong {
+  color: var(--danger);
+  font-size: 1.4rem;
+}
+
+.produit-desc {
+  font-size: 0.95rem;
+  color: var(--texte);
+  margin: 0.3rem 0;
+}
+
+.produit-features {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.produit-features li {
+  padding: 0.15rem 0;
+  color: var(--texte);
+  font-size: 0.9rem;
+}
+
+.produit-features li::before {
+  content: "✔️ ";
+  color: var(--succes);
+}
+
+.bouton-acheter {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--succes);
+  color: var(--blanc);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.bouton-acheter:hover {
+  background: #218838;
+  transform: scale(1.02);
+}
+
+.bouton-acheter.promo {
+  background: var(--orange);
+}
+.bouton-acheter.promo:hover {
+  background: #d35400;
+}
+
+.produit-delai {
+  font-size: 0.8rem;
+  color: var(--gris);
+  text-align: center;
+  margin-top: 0.3rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .boutique-grille { grid-template-columns: 1fr; }
+  .produit { padding: 1rem; }
+}
 @media print {
   header, nav, footer { display: none; }
   body { font-size: 12pt; }

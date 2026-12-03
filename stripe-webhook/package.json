@@ -1,0 +1,12 @@
+{
+  "name": "hamradio-stripe-webhook",
+  "version": "1.0.0",
+  "description": "Webhook Stripe pour livraison automatique des guides HamRadio Québec",
+  "main": "worker.js",
+  "dependencies": {
+    "stripe": "^17.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

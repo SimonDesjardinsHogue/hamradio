@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmer ton Baofeng UV-5R avec CHIRP — HamRadio Québec</title>
+  <meta name="description" content="Guide pas-à-pas pour programmer un Baofeng UV-5R avec CHIRP : installation, câble, téléchargement, import CSV, upload.">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="../../index.html">HamRadio Québec</a></h1>
+    <p class="slogan">🇬🇭 Radioamateur au Québec — Blogue, ressources, répéteurs</p>
+  </header>
+  <nav class="nav-principale">
+    <button class="menu-toggle" aria-label="Menu">☰ Menu</button>
+    <ul>
+      <li><a href="../../index.html">Accueil</a></li>
+      <li><a href="../index.html">Blogue</a></li>
+      <li><a href="../../repetiteurs/index.html">Répéteurs</a></li>
+      <li><a href="../../certificats/index.html">Certificats</a></li>
+      <li><a href="../../numerique/index.html">Numérique</a></li>
+      <li><a href="../../chirp/index.html">CHIRP</a></li>
+      <li><a href="../../ressources/index.html">Ressources</a></li>
+      <li><a href="../../apropos/index.html">À propos</a></li>
+    </ul>
+  </nav>
+  <main>
+    <article class="page">
+      <p><a href="../index.html">← Retour au blogue</a></p>
+      <h2>Comment programmer ton Baofeng UV-5R avec CHIRP</h2>
+      <p><em>Publié le 3 décembre 2026</em></p>
+
+      <p>
+        Le <strong>Baofeng UV-5R</strong> est un talkie-walkie VHF/UHF extrêmement populaire,
+        mais sa programmation manuelle à l'aide du clavier peut être fastidieuse.
+        Heureusement, <strong>CHIRP</strong> est un logiciel gratuit qui permet de programmer
+        facilement toutes les fréquences depuis ton ordinateur.
+      </p>
+
+      <h3>1. Télécharger CHIRP</h3>
+      <p>
+        Rends-toi sur <a href="https://chirpmyradio.com" target="_blank">chirpmyradio.com</a>
+        et télécharge la <strong>dernière version quotidienne</strong> (Daily Build) —
+        elle supporte beaucoup mieux les Baofeng que la version stable.
+      </p>
+
+      <div class="note attention">
+        <strong>Important :</strong> Utilise toujours le <em>Latest Daily Build</em>,
+        pas la version stable qui est trop vieille pour bien supporter le UV-5R.
+      </div>
+
+      <h3>2. Le câble de programmation</h3>
+      <p>
+        Il te faut un câble de programmation compatible UV-5R (jack 2.5mm + 3.5mm vers USB).
+        Attention aux câbles chinois bon marché : ils utilisent souvent des puces
+        <strong>Prolific PL-2303 contrefaites</strong> qui causent des problèmes de drivers
+        sous Windows. Préfère un câble avec une puce <strong>FTDI</strong> (plus fiable).
+      </p>
+      <p>
+        <strong>Astuce :</strong> Si tu as un câble Prolific qui ne fonctionne pas,
+        il faut <strong>rétrograder le driver à la version 3.2.0.0</strong>
+        (les versions plus récentes bloquent les puces clonées).
+      </p>
+
+      <h3>3. Connecter le UV-5R</h3>
+      <ol>
+        <li>Allume le UV-5R</li>
+        <li>Branche le câble dans le haut du UV-5R (jack 2.5mm et 3.5mm)</li>
+        <li>Branche le câble USB sur l'ordinateur</li>
+        <li>Assure-toi d'être sur un <strong>canal sans activité</strong> (ou enlève l'antenne)</li>
+      </ol>
+
+      <div class="note attention">
+        <strong>Problème fréquent :</strong> Le connecteur du câble doit être
+        <strong>enfoncé à fond</strong>. Parfois, il manque 1/16 de pouce (1.5 mm)
+        pour faire contact. Un léger limage du plastique autour du jack peut être nécessaire.
+      </div>
+
+      <h3>4. Lancer CHIRP et lire la radio</h3>
+      <ol>
+        <li>Ouvre CHIRP</li>
+        <li>Va dans <strong>Radio → Download From Radio</strong></li>
+        <li>Sélectionne le bon port COM (port série USB)</li>
+        <li>Vendor : <strong>Baofeng</strong>, Model : <strong>UV-5R</strong></li>
+        <li>Clique OK — le transfert commence</li>
+      </ol>
+
+      <h3>5. Modifier les fréquences</h3>
+      <p>
+        Une fois les données téléchargées, tu peux modifier chaque canal directement dans
+        le tableau, ou bien <strong>importer un fichier CSV</strong> existant :
+      </p>
+      <ul>
+        <li><strong>File → Open</strong> → sélectionne <code>frequences_mauricie.csv</code></li>
+        <li>Tu peux aussi <strong>modifier les canaux un par un</strong></li>
+      </ul>
+
+      <h3>6. Uploader vers la radio</h3>
+      <ol>
+        <li>Va dans <strong>Radio → Upload To Radio</strong></li>
+        <li>Vérifie le port COM</li>
+        <li>Clique OK — les fréquences sont écrites dans le UV-5R</li>
+        <li>Redémarre le UV-5R — c'est fait !</li>
+      </ol>
+
+      <h3>Erreurs courantes</h3>
+
+      <table>
+        <tr><th>Erreur</th><th>Cause / Solution</th></tr>
+        <tr>
+          <td><em>Radio Did Not Respond</em></td>
+          <td>Câble mal enfoncé, radio éteinte, ou batterie faible. Vérifie les connexions.</td>
+        </tr>
+        <tr>
+          <td><em>Could not open Com Port</em></td>
+          <td>Changer de port USB change le numéro COM. Débranche/rebranche le câble.</td>
+        </tr>
+        <tr>
+          <td><em>Run-time error 8020</em></td>
+          <td>Driver Prolific trop récent. Rétrograde à v3.2.0.0 ou utilise un câble FTDI.</td>
+        </tr>
+        <tr>
+          <td><em>Fail Connect with Transceiver</em></td>
+          <td>Radio éteinte, canal occupé, ou mauvais firmware. Passe sur un canal vide ou enlève l'antenne.</td>
+        </tr>
+      </table>
+
+      <h3>Configuration recommandée</h3>
+      <table>
+        <tr><th>Paramètre</th><th>Valeur</th></tr>
+        <tr><td>VHF Power</td><td>High (5W)</td></tr>
+        <tr><td>UHF Power</td><td>High (4W)</td></tr>
+        <tr><td>Squelch</td><td>3-5</td></tr>
+        <tr><td>Time-out Timer (TOT)</td><td>60 sec</td></tr>
+        <tr><td>Step</td><td>5.00 kHz (VHF), 6.25 kHz (UHF optionnel)</td></tr>
+        <tr><td>Display Mode</td><td>Name</td></tr>
+      </table>
+
+      <p>
+        <a href="../../chirp/index.html">→ Voir le guide CHIRP complet</a>
+      </p>
+
+      <p><em>73 et bonne programmation ! 📻</em></p>
+      <p><a href="../index.html">← Retour au blogue</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-73">73 — Bonne écoute !</p>
+    <p>HamRadio Québec — <span id="annee-courante">2026</span></p>
+    <p><a href="../../apropos/index.html">À propos de ce site</a></p>
+  </footer>
+  <script src="../../js/main.js"></script>
+</body>
+</html>

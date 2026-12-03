@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide CHIRP — HamRadio Québec</title>
+  <meta name="description" content="Guide complet pour programmer le Baofeng UV-5R avec CHIRP : installation, câble, configuration, dépannage.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="../index.html">HamRadio Québec</a></h1>
+    <p class="slogan">🇬🇭 Radioamateur au Québec — Blogue, ressources, répéteurs</p>
+  </header>
+  <nav class="nav-principale">
+    <button class="menu-toggle" aria-label="Menu">☰ Menu</button>
+    <ul>
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="../blog/index.html">Blogue</a></li>
+      <li><a href="../repetiteurs/index.html">Répéteurs</a></li>
+      <li><a href="../certificats/index.html">Certificats</a></li>
+      <li><a href="../numerique/index.html">Numérique</a></li>
+      <li><a href="index.html" class="actif">CHIRP</a></li>
+      <li><a href="../ressources/index.html">Ressources</a></li>
+      <li><a href="../apropos/index.html">À propos</a></li>
+    </ul>
+  </nav>
+  <main>
+    <div class="page">
+      <h2>🛠️ Guide CHIRP — Programmer le Baofeng UV-5R</h2>
+      <p>
+        <strong>CHIRP</strong> est un logiciel gratuit et open-source pour programmer
+        les talkies-walkies. Il supporte le Baofeng UV-5R et ses nombreux dérivés.
+      </p>
+
+      <h3>Téléchargement</h3>
+      <p>
+        Rends-toi sur <a href="https://chirpmyradio.com" target="_blank">chirpmyradio.com</a>
+        et télécharge le <strong>Latest Daily Build</strong>. Évite la version stable,
+        trop vieille pour bien supporter le UV-5R.
+      </p>
+
+      <h3>Le câble de programmation</h3>
+      <p>Le Baofeng UV-5R utilise un câble avec deux jacks : 2.5mm (TRS) et 3.5mm (TRS) vers USB.</p>
+      <div class="note attention">
+        <strong>⚠️ Problème de drivers :</strong> Les câbles chinois bon marché utilisent
+        des puces <strong>Prolific PL-2303 contrefaites</strong>. Les drivers Windows récents
+        les bloquent. Solution : <strong>utiliser un câble FTDI</strong> (recommandé) ou
+        <strong>rétrograder le driver Prolific à v3.2.0.0</strong>.
+      </div>
+
+      <h3>Procédure pas-à-pas</h3>
+      <ol>
+        <li>Allume le UV-5R, branche le câble, branche l'USB</li>
+        <li>Ouvre CHIRP</li>
+        <li>Menu <strong>Radio → Download From Radio</strong></li>
+        <li>Port COM : celui du câble USB-série</li>
+        <li>Vendor : <strong>Baofeng</strong> — Model : <strong>UV-5R</strong></li>
+        <li>Clique OK — les données sont lues depuis la radio</li>
+        <li>Modifie les canaux ou importe un CSV (<strong>File → Open</strong>)</li>
+        <li>Menu <strong>Radio → Upload To Radio</strong></li>
+        <li>Redémarre la radio — c'est fait !</li>
+      </ol>
+
+      <h3>Variantes UV-5R</h3>
+      <p>Dans CHIRP, tous ces modèles utilisent le profil <strong>UV-5R</strong> :</p>
+      <p>
+        BF-F8, BF-F9, UV-5R+, UV-5RA, UV-5RE, UV-5RX, GT-3, GT-3 MK2,
+        RT-5R (Retevis), UV-82, UV-B5, etc.
+        <a href="https://chirpmyradio.com/projects/chirp/wiki/Baofeng_UV5R_Variants" target="_blank">
+          → Voir la liste complète
+        </a>
+      </p>
+
+      <h3>Colonnes du Memory Editor</h3>
+      <table>
+        <tr><th>Colonne</th><th>Description</th></tr>
+        <tr><td>Frequency</td><td>Fréquence de réception (MHz)</td></tr>
+        <tr><td>Name</td><td>Nom du canal (8 caractères max)</td></tr>
+        <tr><td>ToneMode</td><td>Mode CTCSS/DCS : None, Tone, TSQL, DTCS, Cross</td></tr>
+        <tr><td>Tone</td><td>Tone CTCSS à émettre (ex: 103.5)</td></tr>
+        <tr><td>Duplex</td><td>None (simplex), + ou - (shift), off (TX désactivé)</td></tr>
+        <tr><td>Offset</td><td>Décalage TX/RX en MHz (ex: 0.6 pour -600 kHz)</td></tr>
+        <tr><td>Mode</td><td>FM (wide, 5 kHz) ou NFM (narrow, 2.5 kHz)</td></tr>
+        <tr><td>Skip</td><td>S = sauter ce canal en scan, P = priorité</td></tr>
+      </table>
+
+      <h3>Configuration recommandée</h3>
+      <table>
+        <tr><th>Paramètre</th><th>Valeur</th></tr>
+        <tr><td>VHF Power</td><td>High (5W)</td></tr>
+        <tr><td>UHF Power</td><td>High (4W)</td></tr>
+        <tr><td>Squelch</td><td>3-5</td></tr>
+        <tr><td>Step VHF</td><td>5.00 kHz</td></tr>
+        <tr><td>Step UHF</td><td>6.25 kHz (optionnel)</td></tr>
+        <tr><td>Time-out Timer</td><td>60 secondes</td></tr>
+        <tr><td>Display Mode</td><td>Name</td></tr>
+      </table>
+
+      <h3>Erreurs fréquentes</h3>
+      <table>
+        <tr><th>Erreur</th><th>Cause / Solution</th></tr>
+        <tr><td><em>Radio Did Not Respond</em></td><td>Câble mal enfoncé, radio éteinte, batterie faible</td></tr>
+        <tr><td><em>Could not open Com Port</em></td><td>Changer de port USB change le COM. Débranche/rebranche.</td></tr>
+        <tr><td><em>Run-time error 8020</em></td><td>Driver Prolific trop récent → v3.2.0.0 requis</td></tr>
+        <tr><td><em>Fail Connect</em></td><td>Canal occupé → canal vide ou enlever l'antenne</td></tr>
+      </table>
+
+      <h3>Fichier CSV</h3>
+      <p>
+        Le fichier <code>frequences_mauricie.csv</code> contient les fréquences
+        des répéteurs de la Mauricie, des canaux simplex et de la météo.
+        Importe-le directement dans CHIRP.
+      </p>
+
+      <p class="mt-2"><a href="../index.html">← Retour à l'accueil</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-73">73 — Bonne écoute !</p>
+    <p>HamRadio Québec — <span id="annee-courante">2026</span></p>
+    <p><a href="../apropos/index.html">À propos de ce site</a></p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radios numériques — HamRadio Québec</title>
+  <meta name="description" content="Introduction aux modes radioamateur numériques : DMR, D-STAR, C4FM/Fusion, FT8.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="../index.html">HamRadio Québec</a></h1>
+    <p class="slogan">🇬🇭 Radioamateur au Québec — Blogue, ressources, répéteurs</p>
+  </header>
+  <nav class="nav-principale">
+    <button class="menu-toggle" aria-label="Menu">☰ Menu</button>
+    <ul>
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="../blog/index.html">Blogue</a></li>
+      <li><a href="../repetiteurs/index.html">Répéteurs</a></li>
+      <li><a href="../certificats/index.html">Certificats</a></li>
+      <li><a href="index.html" class="actif">Numérique</a></li>
+      <li><a href="../chirp/index.html">CHIRP</a></li>
+      <li><a href="../ressources/index.html">Ressources</a></li>
+      <li><a href="../apropos/index.html">À propos</a></li>
+    </ul>
+  </nav>
+  <main>
+    <div class="page">
+      <h2>📻 Radios numériques</h2>
+      <p>
+        Les modes numériques transforment la voix en données numériques, offrant une
+        meilleure qualité audio, des fonctionnalités avancées (GPS, messagerie, APRS)
+        et une gestion plus efficace des fréquences.
+      </p>
+
+      <h3>Principaux modes numériques</h3>
+      <table>
+        <tr><th>Mode</th><th>Description</th><th>Marques populaires</th><th>Bandes</th></tr>
+        <tr>
+          <td><strong>DMR</strong></td>
+          <td>Digital Mobile Radio — TDMA, 2 slots par fréquence. Très populaire. Réseau mondial BrandMeister.</td>
+          <td>Motorola, AnyTone, Radioddity, TYT</td>
+          <td>VHF/UHF</td>
+        </tr>
+        <tr>
+          <td><strong>D-STAR</strong></td>
+          <td>Digital Smart Technologies for Amateur Radio — Voix + données. Réseau DRATS, REF.</td>
+          <td>ICOM (ID-51, ID-4100, IC-9700)</td>
+          <td>VHF/UHF/1.2 GHz</td>
+        </tr>
+        <tr>
+          <td><strong>C4FM / Fusion</strong></td>
+          <td>System Fusion — AMS (auto analogique/numérique). Réseau WIRES-X.</td>
+          <td>Yaesu (FT-5D, FT-70D, FTM-300D)</td>
+          <td>VHF/UHF</td>
+        </tr>
+        <tr>
+          <td><strong>FT4 / FT8</strong></td>
+          <td>Modes HF numériques pour faible puissance (QRP) et DX. Très utilisés en contest.</td>
+          <td>Logiciel WSJT-X (Joe Taylor K1JT)</td>
+          <td>HF</td>
+        </tr>
+        <tr>
+          <td><strong>JS8Call</strong></td>
+          <td>Messagerie textuelle et transfert de fichiers sur HF/VHF. Basé sur FT8.</td>
+          <td>Logiciel WSJT-X</td>
+          <td>HF / VHF</td>
+        </tr>
+      </table>
+
+      <h3>Et le Baofeng UV-5R ?</h3>
+      <div class="note attention">
+        <strong>⚠️ Important :</strong> Le Baofeng UV-5R est un <strong>talkie analogique uniquement</strong>.
+        Il ne peut pas faire de DMR, D-STAR ou C4FM directement.
+      </div>
+      <p>Solutions pour découvrir le numérique avec un UV-5R :</p>
+      <ul>
+        <li><strong>Écouter</strong> les transmissions numériques — tu entendras le bruit numérique caractéristique</li>
+        <li><strong>Hotspot DMR</strong> (ZumSpot, MM-DVM) — connecte un talkie analogique à un réseau DMR via Internet</li>
+        <li><strong>Changer de radio</strong> quand tu seras prêt à passer au numérique</li>
+      </ul>
+
+      <h4>Radios numériques recommandées</h4>
+      <table>
+        <tr><th>Radio</th><th>Mode</th><th>Prix indicatif</th></tr>
+        <tr><td>AnyTone AT-D878UV</td><td>DMR</td><td>~200-250$</td></tr>
+        <tr><td>Radioddity GD-77</td><td>DMR</td><td>~100-150$</td></tr>
+        <tr><td>ICOM ID-51 Plus</td><td>D-STAR</td><td>~350-450$</td></tr>
+        <tr><td>Yaesu FT-70D</td><td>C4FM/Fusion</td><td>~180-250$</td></tr>
+      </table>
+
+      <div class="note info">
+        <strong>🔗 En savoir plus :</strong>
+        <a href="https://ve2gcf.raqi.ca/#xl_xr_page_numerique" target="_blank">Section numérique sur VE2GCF</a>
+      </div>
+
+      <p class="mt-2"><a href="../index.html">← Retour à l'accueil</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-73">73 — Bonne écoute !</p>
+    <p>HamRadio Québec — <span id="annee-courante">2026</span></p>
+    <p><a href="../apropos/index.html">À propos de ce site</a></p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
